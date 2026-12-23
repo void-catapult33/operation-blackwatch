@@ -1,0 +1,31 @@
+
+/* ============================================================
+   BOOT: Three.js from a CDN, with a second CDN as backup
+   ============================================================ */
+(function boot(){
+  const urls = [
+    'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',
+    'https://unpkg.com/three@0.160.0/build/three.min.js'
+  ];
+  const msg = document.getElementById('bootMsg');
+  function fail(text){
+    msg.textContent = text;
+    const b = document.createElement('button');
+    b.className = 'btn go'; b.textContent = 'Try again'; b.onclick = () => location.reload();
+    msg.append(document.createElement('br'), b);
+  }
+  function start(){
+    try { startGame(window.THREE); document.getElementById('boot').remove(); }
+    catch (e) { console.error(e); fail('This browser could not start 3D graphics. Update it, or try Chrome or Safari.'); }
+  }
+  (function next(i){
+    if (window.THREE) return start();
+    if (i >= urls.length) return fail('The 3D engine could not be downloaded. Check your connection.');
+    const s = document.createElement('script');
+    s.src = urls[i]; s.onload = start; s.onerror = () => next(i + 1);
+    document.head.append(s);
+  })(0);
+})();
+</script>
+</body>
+</html>

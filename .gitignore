@@ -1,0 +1,7 @@
+# built files
+android/out/
+android/assets/
+# signing secrets: never commit these
+*.jks
+*.keystore
+key.properties

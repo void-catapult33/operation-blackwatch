@@ -16,7 +16,7 @@ An original 3D first-person shooter for Android phones and browsers, made with t
 
 ## Install on Android
 
-Download the APK from the Releases page and open it on the phone. It needs Android 8 or newer. Install updates over the old version to keep your progress.
+Download [OperationBlackwatch-0.2.0-android.apk](download/OperationBlackwatch-0.2.0-android.apk) and open it on the phone. It needs Android 8 or newer. Install updates over the old version to keep your progress.
 
 ## Build
 
